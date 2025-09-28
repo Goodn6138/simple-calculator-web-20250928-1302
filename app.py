@@ -1,33 +1,19 @@
-from flask import Flask, request, jsonify, send_from_directory
+from flask import Flask, send_from_directory, render_template_string
 import os
 
-app = Flask(__name__, static_folder='static', static_url_path='')
+app = Flask(__name__, static_folder='static')
 
-# Simple add function from snippet
-def add(x, y):
-    return x + y
-
+# Serve the main page
 @app.route('/')
 def index():
-    # Serve index.html from the repository root
-    return send_from_directory(os.getcwd(), 'index.html')
+    # The HTML file is static; we can just send it.
+    return send_from_directory('', 'index.html')
 
-@app.route('/add', methods=['POST'])
-def add_numbers():
-    data = request.get_json()
-    # Retrieve numbers, treating missing third as 0
-    try:
-        num1 = float(data.get('num1', 0))
-        num2 = float(data.get('num2', 0))
-        num3_raw = data.get('num3')
-        num3 = float(num3_raw) if num3_raw not in (None, '') else 0
-    except (ValueError, TypeError):
-        return jsonify({'error': 'Invalid input'}), 400
-
-    # Use the add function for calculation
-    sum_two = add(num1, num2)
-    total = add(sum_two, num3)
-    return jsonify({'sum': total})
+# Serve static files (JS, CSS, etc.)
+@app.route('/static/<path:filename>')
+def static_files(filename):
+    return send_from_directory(app.static_folder, filename)
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    # Use host=0.0.0.0 to make it reachable when containerized
+    app.run(host='0.0.0.0', port=5000, debug=True)

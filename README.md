@@ -1,38 +1,57 @@
-# ml-flask-app
+# Simple Calculator Web Application
 
-A cool kid‑friendly web application that lets children add two or three numbers together. The app uses a simple Flask backend and a playful HTML/JavaScript front‑end.
+This repository contains a minimal **calculator** web app built with **Flask** (Python) for the backend and **plain JavaScript** for the frontend.
 
-## Features
-- Friendly UI with big buttons and easy‑to‑read inputs.
-- Supports adding two numbers (mandatory) and an optional third number.
-- Instant result displayed without page reload.
-- Python function `add(x, y)` (provided snippet) used for the calculation.
+## Project Structure
 
-## How it works
-- **Frontend** (`index.html`) presents a form where kids can type numbers.
-- When the form is submitted, JavaScript sends a JSON POST request to `/add`.
-- **Backend** (`app.py`) receives the numbers, uses the `add` function to compute the sum, and returns it as JSON.
-- The result is shown on the page.
+```
+.
+├── app.py                # Flask server that serves the HTML and static files
+├── index.html            # Basic frontend with two inputs and a button
+├── static/
+│   └── script.js         # JavaScript containing the `calculateSum` function
+├── requirements.txt      # Python dependencies (Flask)
+└── README.md             # Project overview (this file)
+```
 
-## Setup & Run
+## How It Works
+
+1. **Frontend** (`index.html` + `static/script.js`)
+   - Two number inputs let the user enter values.
+   - When the *Calculate Sum* button is clicked, the JavaScript function `calculateSum(a, b)` (provided in the task) is called.
+   - The result is displayed below the button.
+
+2. **Backend** (`app.py`)
+   - A very small Flask app serves `index.html` at the root URL (`/`).
+   - All static assets (e.g., `script.js`) are served from the `/static/` route.
+   - No server‑side calculation is needed for this simple demo, but the Flask setup makes it easy to extend the app (e.g., add API endpoints).
+
+## Setup & Running
 
 ```bash
-# Clone the repository (if hosted)
-git clone https://github.com/yourusername/ml-flask-app.git
-cd ml-flask-app
+# 1. Clone the repository
+git clone <repo-url>
+cd <repo-directory>
 
-# Create a virtual environment (optional but recommended)
+# 2. Create a virtual environment (optional but recommended)
 python -m venv venv
-source venv/bin/activate   # On Windows use `venv\\Scripts\\activate`
+source venv/bin/activate   # On Windows use `venv\Scripts\activate`
 
-# Install dependencies
+# 3. Install dependencies
 pip install -r requirements.txt
 
-# Start the app
+# 4. Start the Flask server
 python app.py
 ```
 
-Open a browser and go to `http://127.0.0.1:5000/`. Have fun adding numbers!
+Open your browser and navigate to `http://localhost:5000` to see the calculator.
 
-## License
-This project is licensed under the MIT License – feel free to use and share!
+## Extending the Application
+
+- **Server‑side calculation**: Add a `/api/sum` POST endpoint that receives JSON `{ "a": ..., "b": ... }` and returns `{ "result": ... }`.
+- **Styling**: Replace the inline `<style>` block with a separate CSS file.
+- **Frameworks**: Swap vanilla JS for a framework like React or Vue if you need more complex UI interactions.
+
+---
+
+*This project demonstrates the integration of the supplied JavaScript snippet into a functional web app while using Flask as a lightweight backend.*

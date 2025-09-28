@@ -1,42 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Kid Friendly Adder</title>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Calculator</title>
     <style>
-        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
-        input { margin: 5px; padding: 5px; width: 60px; }
-        button { padding: 5px 10px; }
-        .result { margin-top: 20px; font-size: 1.2em; color: #333; }
+        body { font-family: Arial, sans-serif; margin: 2rem; }
+        .container { max-width: 400px; margin: auto; }
+        input { width: 100%; padding: 0.5rem; margin: 0.5rem 0; }
+        button { padding: 0.5rem 1rem; }
+        #result { margin-top: 1rem; font-weight: bold; }
     </style>
 </head>
 <body>
-    <h1>Add Numbers Fun!</h1>
-    <form id="addForm">
-        <input type="number" name="num1" placeholder="First" required>
-        <input type="number" name="num2" placeholder="Second" required>
-        <input type="number" name="num3" placeholder="Third (optional)">
-        <button type="submit">Add</button>
-    </form>
-    <div class="result" id="result"></div>
-
-    <script>
-        document.getElementById('addForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            const formData = new FormData(this);
-            const data = {
-                num1: formData.get('num1'),
-                num2: formData.get('num2'),
-                num3: formData.get('num3')
-            };
-            const response = await fetch('/add', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data)
-            });
-            const result = await response.json();
-            document.getElementById('result').textContent = 'Result: ' + result.sum;
-        });
-    </script>
+    <div class="container">
+        <h1>Simple Calculator</h1>
+        <input type="number" id="numA" placeholder="First number" />
+        <input type="number" id="numB" placeholder="Second number" />
+        <button id="calcBtn">Calculate Sum</button>
+        <div id="result"></div>
+    </div>
+    <script src="/static/script.js"></script>
 </body>
 </html>
